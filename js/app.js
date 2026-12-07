@@ -342,7 +342,7 @@ async function openCandidatePicker(name, { results = null, typedTag = null } = {
             const rank = comp[role.key];
             return rank ? `<span class="miniRank">
               <img src="${esc(rank.rank_icon)}" alt="" />
-              <b class="roleKey" style="--role:${role.color}">${role.short}</b> ${esc(rankLabel(rank))}</span>` : '';
+              <b class="roleKey role-${role.key}">${role.short}</b> ${esc(rankLabel(rank))}</span>` : '';
           }).join('') || '<span class="miniRank">No ranks this season</span>')
         : '<span class="miniRank">No competitive data</span>';
     } catch {
@@ -403,7 +403,7 @@ function roleTileHTML(role, rank, cmpRank, isAnchorCard) {
 
   return `
     <div class="roleTile ${rank ? '' : 'empty'}">
-      <span class="roleTileLabel roleKey" style="--role:${role.color}">${role.short}</span>
+      <span class="roleTileLabel roleKey role-${role.key}">${role.short}</span>
       ${rank ? `
         <span class="rankIcons">
           <img class="rankIcon" src="${esc(rank.rank_icon)}" alt="" loading="lazy" />
@@ -517,7 +517,7 @@ function tableHTML(accounts) {
   <div class="panel tableWrap" tabindex="0" role="group" aria-label="Table, scrolls sideways">
     <table class="rankTable">
       <thead><tr>
-        <th>Player</th>${ROLES.map((r) => `<th><span class="roleKey" style="--role:${r.color}">${r.short}</span></th>`).join('')}
+        <th>Player</th>${ROLES.map((r) => `<th><span class="roleKey role-${r.key}">${r.short}</span></th>`).join('')}
         <th>Season</th><th>Updated</th>
       </tr></thead>
       <tbody>
@@ -611,9 +611,9 @@ function renderGroupTray() {
       ? (v.ranked === 1 ? 'only 1 ranked' : 'no ranks')
       : status === 'narrow' ? `narrow &middot; ${v.gap}` : `wide &middot; ${v.gap}`;
     const warn = v.overCap ? ` ${icon('warn', 14)} max 2 at GM+` : '';
-    const missing = decided && v.unrankedCount ? ` (${v.unrankedCount} unranked)` : '';
+    const missing = decided && v.unrankedCount ? ` <span class="vMissing">(${v.unrankedCount} unranked)</span>` : '';
     return `<span class="verdict ${status}" title="${esc(v.reason)}${v.overCap ? ' — Grandmaster and above are capped at 2-player groups' : ''}">
-      <b class="roleKey" style="--role:${role.color}">${role.short}</b> ${label}${missing}${warn}</span>`;
+      <b class="roleKey role-${role.key}">${role.short}</b> ${label}${missing}${warn}</span>`;
   }).join('');
 }
 
@@ -672,10 +672,7 @@ function renderBody() {
 
   el.content.innerHTML = view === 'table'
     ? tableHTML(accounts)
-    : `<div class="grid">
-        <div class="boardHead" aria-hidden="true"><span>Player</span><span class="boardHeadRoles">${
-          ROLES.map((r) => `<span class="roleKey" style="--role:${r.color}">${r.short}</span>`).join('')}</span></div>
-        ${accounts.map(cardHTML).join('')}</div>`;
+    : `<div class="grid">${accounts.map(cardHTML).join('')}</div>`;
 
   renderGroupTray();
 }
@@ -727,7 +724,7 @@ function openDetail(id) {
       ${history.length ? history.slice(0, 14).map((h) => {
         const up = skillDivision(h.to) > skillDivision(h.from);
         return `<div class="historyItem">
-          <b class="roleKey" style="--role:${ROLES.find((r) => r.key === h.role)?.color}">${h.role.toUpperCase()}</b>
+          <b class="roleKey role-${esc(h.role)}">${h.role.toUpperCase()}</b>
           <span>${esc(rankLabel(h.from))}</span>
           <span class="${up ? 'up' : 'down'}" aria-label="${up ? 'up' : 'down'}">${icon(up ? 'up' : 'down', 18)}</span>
           <span>${esc(rankLabel(h.to))}</span>

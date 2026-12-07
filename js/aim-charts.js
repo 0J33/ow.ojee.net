@@ -10,7 +10,7 @@ import {
 } from './aim-data.js';
 
 const AXIS = 'var(--ow-text-dim)';
-const GRID = 'rgba(243,239,228,.09)';
+const GRID = 'rgba(168,198,255,.13)';
 const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 
 const tip = (text) => `<title>${esc(text)}</title>`;
@@ -90,7 +90,7 @@ export function scoreClusterChart(playerScores) {
           ${ticks.map((t) => `
             <line x1="${pad.l}" x2="${w - pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="${GRID}" />
             <text class="axis" x="${pad.l - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`).join('')}
-          <line x1="${pad.l}" x2="${w - pad.r}" y1="${pad.t + ih}" y2="${pad.t + ih}" stroke="rgba(243,239,228,.22)" />
+          <line x1="${pad.l}" x2="${w - pad.r}" y1="${pad.t + ih}" y2="${pad.t + ih}" stroke="rgba(168,198,255,.3)" />
           ${categories.map((c, i) => `
             <text class="axis tick" x="${x(i)}" y="${pad.t + ih + 16}" text-anchor="end"
                   transform="rotate(-45 ${x(i)} ${pad.t + ih + 16})">${esc(c.heroName)}</text>`).join('')}
@@ -146,7 +146,7 @@ function breakdownChart(rows, { color, title }) {
               <text class="val dim" x="${pad.l + bw(r.avg) + 7}" y="${bY + 26}">${r.avg}</text>
             `;
           }).join('')}
-          <line x1="${pad.l}" x2="${pad.l}" y1="${pad.t}" y2="${h - pad.b + 4}" stroke="rgba(243,239,228,.2)" />
+          <line x1="${pad.l}" x2="${pad.l}" y1="${pad.t}" y2="${h - pad.b + 4}" stroke="rgba(168,198,255,.28)" />
         </svg>
       </div>
     </div>
@@ -277,7 +277,7 @@ export function leaderboardDistribution(rankings, players) {
           ${ticks.map((t) => `
             <line x1="${pad.l}" x2="${w - pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="${GRID}" />
             <text class="axis" x="${pad.l - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`).join('')}
-          <line x1="${pad.l}" x2="${w - pad.r}" y1="${pad.t + ih}" y2="${pad.t + ih}" stroke="rgba(243,239,228,.22)" />
+          <line x1="${pad.l}" x2="${w - pad.r}" y1="${pad.t + ih}" y2="${pad.t + ih}" stroke="rgba(168,198,255,.3)" />
           ${data.map((d, i) => {
             const c = pad.l + slotW * i + slotW / 2;
             return `

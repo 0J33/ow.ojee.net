@@ -1,310 +1,298 @@
 ---
 name: ow.ojee.net
-description: The group's Overwatch 2 queue and aim scores, read as a station departures board at night.
+description: Rank and aim trackers for one group of friends, dressed as an Overwatch 2 menu screen.
 colors:
-  housing: "#151613"
-  housing-2: "#1C1D1A"
-  housing-3: "#242521"
-  well: "#0D0E0B"
-  flap-top: "#2E302A"
-  flap-bot: "#262822"
-  seam: "#0A0B09"
-  rule: "rgba(243,239,228,.085)"
-  rule-2: "rgba(243,239,228,.16)"
-  ink: "#F3EFE4"
-  ink-2: "#BDB7A8"
-  ink-3: "#938D80"
-  solari-yellow: "#FFC72C"
-  solari-yellow-hover: "#FFD255"
-  yellow-dim: "rgba(255,199,44,.14)"
-  yellow-line: "rgba(255,199,44,.5)"
-  on-yellow: "#191300"
-  lamp-go: "#5FD68E"
-  lamp-hold: "#FFA43A"
-  lamp-stop: "#FF6B5E"
-  party-rule: "rgba(243,239,228,.5)"
-  role-tank: "#6FA8FF"
-  role-damage: "#F07FC8"
-  role-support: "#C3AEFF"
-  role-open: "#E9E3D3"
+  navy-0: "#07101F"
+  navy-1: "#0C1A31"
+  panel-glass: "rgba(18,34,64,.74)"
+  panel-solid: "#132544"
+  panel-hi: "rgba(34,58,102,.82)"
+  tile: "rgba(9,20,40,.66)"
+  well: "rgba(4,10,22,.72)"
+  line: "rgba(168,198,255,.14)"
+  line-strong: "rgba(168,198,255,.28)"
+  sheen: "rgba(255,255,255,.10)"
+  white: "#FFFFFF"
+  ink: "#EAF1FF"
+  ink-2: "#AEC0DD"
+  ink-3: "#8399BD"
+  ow-orange: "#F99E1A"
+  orange-hi: "#FFB443"
+  orange-dim: "rgba(249,158,26,.16)"
+  on-orange: "#10192B"
+  go: "#3EE08F"
+  hold: "#FFD84D"
+  stop: "#FF5468"
 typography:
   display:
     fontFamily: "Teko, 'Arial Narrow', sans-serif"
-    fontSize: "clamp(2.35rem, 5.6vw, 4.9rem)"
+    fontSize: "clamp(3rem, 7vw, 5.8rem)"
     fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "normal"
+    lineHeight: 0.86
+    letterSpacing: "0.01em"
   headline:
     fontFamily: "Teko, 'Arial Narrow', sans-serif"
-    fontSize: "2rem"
+    fontSize: "2.5rem"
     fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "0.04em"
+    lineHeight: 0.95
+    letterSpacing: "0.02em"
   title:
     fontFamily: "Teko, 'Arial Narrow', sans-serif"
-    fontSize: "1.45rem"
+    fontSize: "1.9rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "0.03em"
+  control:
+    fontFamily: "Teko, 'Arial Narrow', sans-serif"
+    fontSize: "1.3rem"
     fontWeight: 500
     lineHeight: 1
     letterSpacing: "0.06em"
   label:
-    fontFamily: "Teko, 'Arial Narrow', sans-serif"
-    fontSize: "0.98rem"
-    fontWeight: 500
-    lineHeight: 1
-    letterSpacing: "0.1em"
-  numeral:
-    fontFamily: "Teko, 'Arial Narrow', sans-serif"
-    fontSize: "2.2rem"
+    fontFamily: "Rajdhani, system-ui, sans-serif"
+    fontSize: "0.86rem"
     fontWeight: 700
     lineHeight: 1
+    letterSpacing: "0.14em"
+  ui:
+    fontFamily: "Rajdhani, system-ui, sans-serif"
+    fontSize: "0.98rem"
+    fontWeight: 600
+    lineHeight: 1.4
     fontFeature: "tnum"
   body:
     fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.5
-  caption:
-    fontFamily: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
-    fontSize: "0.86rem"
-    fontWeight: 400
-    lineHeight: 1.55
 rounded:
-  flap: "2px"
-  cell: "3px"
-  ctl: "5px"
-  panel: "10px"
-  modal: "12px"
+  none: "0px"
 spacing:
-  seam: "3px"
-  cell-gap: "6px"
-  ctl-gap: "8px"
-  panel-pad: "18px"
+  hairline: "2px"
+  chip: "6px"
+  control: "8px"
+  stack: "16px"
+  panel: "20px"
   gutter: "28px"
   gutter-phone: "14px"
 components:
+  button-plate:
+    backgroundColor: "rgba(255,255,255,.10)"
+    textColor: "{colors.white}"
+    typography: "{typography.control}"
+    rounded: "{rounded.none}"
+    padding: "8px 26px 4px"
+    height: "44px"
   button-primary:
-    backgroundColor: "{colors.solari-yellow}"
-    textColor: "{colors.on-yellow}"
-    typography: "{typography.label}"
-    rounded: "{rounded.ctl}"
-    padding: "7px 16px 3px"
-    height: "42px"
+    backgroundColor: "{colors.ow-orange}"
+    textColor: "{colors.on-orange}"
+    typography: "{typography.control}"
+    rounded: "{rounded.none}"
+    padding: "8px 26px 4px"
+    height: "44px"
   button-primary-hover:
-    backgroundColor: "{colors.solari-yellow-hover}"
-  button-key:
-    backgroundColor: "{colors.housing-3}"
-    textColor: "{colors.ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.ctl}"
-    padding: "7px 16px 3px"
-    height: "42px"
-  button-key-small:
-    backgroundColor: "{colors.housing-3}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.ctl}"
-    padding: "5px 11px 2px"
-    height: "34px"
-  input-well:
+    backgroundColor: "{colors.orange-hi}"
+    textColor: "{colors.on-orange}"
+  button-danger:
+    backgroundColor: "rgba(255,84,104,.18)"
+    textColor: "#FFC7CE"
+  segment-selected:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.on-orange}"
+    padding: "8px 20px 3px"
+    height: "44px"
+  nav-link-current:
+    backgroundColor: "{colors.ow-orange}"
+    textColor: "{colors.on-orange}"
+    padding: "7px 22px 3px"
+  tab-active:
+    backgroundColor: "rgba(255,255,255,.08)"
+    textColor: "{colors.white}"
+    padding: "10px 24px 5px"
+    height: "50px"
+  input:
     backgroundColor: "{colors.well}"
-    textColor: "{colors.ink}"
+    textColor: "{colors.white}"
     typography: "{typography.body}"
-    rounded: "{rounded.ctl}"
-    padding: "9px 12px"
-    height: "42px"
-  nav-tab-current:
-    backgroundColor: "{colors.solari-yellow}"
-    textColor: "{colors.on-yellow}"
-    rounded: "{rounded.cell}"
-    padding: "6px 14px 3px"
-  segment-on:
-    backgroundColor: "{colors.flap-top}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.cell}"
-    padding: "5px 13px 1px"
-    height: "34px"
-  verdict-chip-narrow:
-    backgroundColor: "{colors.well}"
-    textColor: "{colors.lamp-go}"
-    rounded: "{rounded.flap}"
-    padding: "4px 7px 1px"
-  verdict-chip-wide:
-    backgroundColor: "{colors.well}"
-    textColor: "{colors.lamp-hold}"
-    rounded: "{rounded.flap}"
-    padding: "4px 7px 1px"
-  stamp:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.flap}"
-    padding: "3px 6px 1px"
+    padding: "9px 14px"
+    height: "44px"
   panel:
-    backgroundColor: "{colors.housing-2}"
-    rounded: "{rounded.panel}"
-    padding: "18px"
+    backgroundColor: "{colors.panel-glass}"
+    padding: "{spacing.panel}"
+  career-card:
+    backgroundColor: "{colors.panel-glass}"
+  role-tile:
+    backgroundColor: "{colors.tile}"
+    height: "150px"
+  verdict-narrow:
+    backgroundColor: "{colors.go}"
+    textColor: "#04210F"
+  verdict-wide:
+    backgroundColor: "{colors.hold}"
+    textColor: "#2A2000"
+  verdict-unknown:
+    backgroundColor: "rgba(255,255,255,.12)"
+    textColor: "{colors.ink-2}"
   toast:
-    backgroundColor: "{colors.solari-yellow}"
-    textColor: "{colors.on-yellow}"
-    rounded: "{rounded.ctl}"
-    padding: "11px 16px 8px"
+    backgroundColor: "{colors.ow-orange}"
+    textColor: "{colors.on-orange}"
+    padding: "11px 24px 8px"
 ---
 
 # Design System: ow.ojee.net
 
 ## Overview
 
-**Creative North Star: "The Departures Board at Night"**
+**Creative North Star: "The Play Menu"**
 
-The group's queue is a station board: each player is a row of split-flap cells, each role a flap that reads OK or WIDE. The page is a matte charcoal housing with flap cells laid into it; warm-white ink sits in those cells, one Solari yellow marks what is live or current, and green, amber and red appear only as status lamps. Both trackers (`/rank/` and `/aim/`) share the same housing, flaps and keys. On `/aim/` the board lists drills instead of departures, and a score is typed straight into a flap.
+Both trackers (`/rank/`, `/aim/`) are screens inside Overwatch 2's own menus: a career-profile card per player, competitive rank tiles with the emblems shown big, a play-menu tab bar, a hero gallery for the picker. The owner pinned this world after rejecting a departures-board redesign: the site must look like the game's menus or a polished fan site in that style. Everything below serves that commitment.
 
-Density is that of an operating tool used beside the game or on a phone in Discord. The board's own cells and seams provide the structure. Inside the board there are no nested panel boxes, no bevels, no glows, no lattices, and no decorative gradients. This world replaces the old amber/navy HUD of chamfered, glowing panels and also rejects the neon esports dashboard. Motion is mechanical and rare: the title turns over once per load, and the verdicts turn over when their meaning changes.
+Deep blue-navy translucent glass floats over a fixed, lit navy room (cool key light top right, warm orange bounce bottom left). OW orange and white are the only voices of state. Every control is a leaning parallelogram; every container is a rectangle with one cut corner. Headings are italic condensed uppercase, set big and left-aligned behind an orange slash. Density is game-menu dense: tiles touch at 2px seams, cards pack in a 400px auto-fill grid.
+
+Typefaces are substitutes, honestly so. BigNoodleTitling/Koverwatch are unavailable (the copy on ojee.net is a saved 404 page and is not used); Teko carries the menu voice, with its italic synthesised from the upright cuts to get the game's forward lean.
 
 **Key Characteristics:**
-- Matte charcoal housing in three tonal steps, with inset wells for inputs.
-- Split-flap cells: two tones split by a 1px hard seam, a 3px corner, and a tight under-shadow.
-- Display, labels and numerals are set in Teko caps inside fixed cells. Prose uses the platform sans.
-- One accent (Solari yellow) and three lamps (go / hold / stop) that only ever mean status.
-- States are stamped onto the row as ruled marks (PRIVATE, NOT PLACED, ANCHOR) rather than tinted away.
+- Navy glass panels with a white sheen on the top edge, over a fixed radial-lit backdrop.
+- Parallelogram plates for every button, tab, chip and verdict; cut-corner rectangles for every container and field.
+- Teko italic uppercase for anything a player reads as a label of the game; Rajdhani for small tracked labels and numbers; system sans only for prose.
+- Orange means active or primary; green and yellow mean verdicts; red means error. They never trade jobs.
+- Hover is a white highlight sweeping in from the left; press settles the plate with a slight scale.
 
 ## Colors
 
-The palette is a near-neutral warm charcoal with warm-white ink, one saturated yellow accent and a reserved set of status lamps.
+A two-voice palette (OW orange and white) over a single navy family, with three status lamps held strictly apart from the orange.
 
 ### Primary
-- **Solari Yellow** (solari-yellow): marks the live or current thing and nothing else. Used for the current nav tab, primary keys, the anchor row's outline and inset bar, the focus ring, the caret, text selection, the active segment's underline, the active tab rule, progress fill, the "main" account tag, default toasts and the site-mark crosshair. Hover lightens it to solari-yellow-hover. Text on yellow is always on-yellow, never white.
-- **Yellow Dim / Yellow Line** (yellow-dim, yellow-line): the tinted ground of a selected tile or anchor table row, and the dashed or hover border of yellow-adjacent affordances.
-
-### Tertiary (status lamps)
-- **Go Lamp** (lamp-go): narrow group. The party departs together. Also used for rank gains, completed drills and winning compare figures.
-- **Hold Lamp** (lamp-hold): wide group, plus warnings and the offline banner icon.
-- **Stop Lamp** (lamp-stop): errors, rank losses, destructive keys (at 12-24% fill with a 50% border) and error toasts.
-
-### Secondary (role keys)
-- **Tank Blue, Damage Pink, Support Lilac, Open Bone** (role-tank, role-damage, role-support, role-open): each appears only as an 8px coded square before a role word that stays in ink. These hues are defined in `js/ranks.js` ROLES and are chosen to sit off the lamp hues.
+- **OW Orange** (`ow-orange`): the active nav link, primary buttons and Submit, the screen-title slash, the tab underline, the tray's top rule, the dialog's top bar, focus border on fields, main-account tags, toasts, progress fills, selected drill/hero rings, links, text selection.
+- **Hot Orange** (`orange-hi`): hover state of every orange plate; the namecard title line; the selected drill's distance.
+- **Orange Wash** (`orange-dim`): selected-but-quiet surfaces (anchor table row, add-player plate, main account row).
+- **Plate Ink** (`on-orange`): text on orange and on white selected plates. Always this navy, never black.
 
 ### Neutral
-- **Housing** (housing): the page ground and the board case. Also the sticky site bar, the role-row bed and the group tray.
-- **Raised Panel** (housing-2): panels, player plates and modals.
-- **Control Face** (housing-3): keys, chips, candidate rows and history items.
-- **Well** (well): inset input wells, the nav and segment trays, and the verdict-chip ground.
-- **Flap Top / Flap Bottom / Seam** (flap-top, flap-bot, seam): the two halves of every flap cell and the 1px line between them.
-- **Ink, Ink 2, Ink 3** (ink, ink-2, ink-3): primary text, secondary text and labels, then muted metadata. Under `prefers-contrast: more`, ink-2 and ink-3 lift and the rules thicken.
-- **Rule / Rule 2** (rule, rule-2): hairline dividers, and borders on controls and stamps.
-- **Party Rule** (party-rule): a member of the built party is shown with a white rule, not a hue.
+- **Night Room** (`navy-0`) and **Deep Navy** (`navy-1`): the page ground and the backdrop gradient.
+- **Menu Glass** (`panel-glass`): panels and career cards, blurred 10px. **Solid Panel** (`panel-solid`) for dialogs and select options, and as the glass fallback under reduced transparency. **Raised Glass** (`panel-hi`): hovered cards and tiles.
+- **Inset Tile** (`tile`) for role tiles, drill tiles, hero tiles; **Well** (`well`) for inputs and the score context strip.
+- **Line** / **Line Strong** (`line`, `line-strong`): pale-blue hairlines; **Sheen** (`sheen`) replaces the top border of glass.
+- **White** for headings and selected segments/chips; **Ink**, **Ink 2**, **Ink 3** for body, secondary and muted text. `prefers-contrast:more` lifts Ink 2/3 and both lines.
+
+### Tertiary (status lamps)
+- **Go** (`go`): narrow-group verdicts, completed drills, rank-up history, better-in-compare.
+- **Hold** (`hold`): wide-group verdicts, warn status dots, "not placed" badge, offline banner.
+- **Stop** (`stop`): errors, private profiles, rank-down, worse-in-compare, destructive plates (as a 16-18% wash with pink text).
+
+Chart series outside the lamps use a muted pastel set keyed by drill category (blue `#6FA8FF`, pink `#F07FC8`, lilac `#C3AEFF`, bone `#E9E3D3`, cyan `#6FD3E6`, slate `#AEB8C9`, tan `#C9A98A`, in `CATEGORY_COLORS`), chosen to stay off orange, green, yellow and red. Players' own colours pass through `getReadableColor`.
 
 ### Named Rules
-**The Lamp Rule.** Green, amber and red mean status and nothing else. They never appear as decoration, as a role colour, or as a category tint. The aim charts follow it: drill categories use `CATEGORY_COLORS` in `js/aim-data.js` (blue #6FA8FF, pink #F07FC8, lilac #C3AEFF, cream #E9E3D3, cyan #6FD3E6, steel #AEB8C9, tan #C9A98A), the per-drill and per-hero breakdowns use blue and lilac, and the podium scores are yellow for first and ink for the rest. Score tiers (`getScoreColor`) are a status reading and are the only chart colour allowed onto the lamps.
+**The Lamp Rule.** Green, yellow and red are status only, never decoration. Status dots rest in orange, turn yellow on warn and red on error; green is reserved for verdicts and gains.
 
-**The One Yellow Rule.** Yellow marks the single live or current thing in a group: the current tab, the anchor, the primary action, focus. If two things in a group are yellow, one of them is wrong.
-
-**The Coded Block Rule.** Identity colours (roles, players) appear as small square or round blocks (8-9px) next to words in ink. They never colour the word itself.
+**The No-Orange-Verdict Rule.** A verdict is green, yellow or neutral white-wash. Orange marks what you selected, so a verdict in orange would read as a selection.
 
 ## Typography
 
-**Display Font:** Teko 500/700, self-hosted woff2 (with 'Arial Narrow', sans-serif)
-**Body Font:** system-ui platform sans stack
-**Mono:** ui-monospace stack, only in the import/export textarea
+**Display Font:** Teko 500/700 (with Arial Narrow), italic synthesised
+**Label Font:** Rajdhani 500/600/700 (with system-ui)
+**Body Font:** system-ui stack
 
-**Character:** condensed caps that sit in a fixed flap cell, paired with the reader's own OS sans for anything longer than a label. A station board prints names and numbers in its flap face, and it prints the notices underneath in a plain face.
+**Character:** Teko is the in-game voice: condensed, uppercase, leaning forward. Rajdhani is the readout: small, tracked, technical, tabular. System sans carries only sentences (help text, empty-state prose, notes).
 
 ### Hierarchy
-- **Display** (700, clamp(2.35rem, 5.6vw, 4.9rem), 1): the page title only. One flap cell per letter, set by `js/board.js`.
-- **Headline** (700, 2-2.1rem, 1, 0.04em): modal titles and empty-state headings. The score input uses the same face at 2.6rem (2.2rem on phones), and podium scores use it at 2.3rem.
-- **Title** (500, 1.45-1.5rem, 1, 0.06em, uppercase): panel titles and aim step labels. Player names on plates use 700 at 1.75rem with 0.03em tracking.
-- **Label** (500, 0.9-1.12rem, 1, 0.06-0.12em, uppercase): keys, tabs, segments, field labels, column heads, stamps and verdict chips.
-- **Numeral** (700, 2.2rem, tabular): stat readouts in flap cells. Every rank, score, clock and count is set with tabular figures.
-- **Body** (400, 16px, 1.5): prose and inputs. 16px is the floor on every field so iOS never zooms in. Measure is capped at 60-68ch.
-- **Caption** (400, 0.76-0.88rem): tags, help text, status line and footer.
+- **Display** (Teko 700 italic, `clamp(3rem, 7vw, 5.8rem)`, 0.86): the one screen title per page, uppercase, balanced, behind the orange slash.
+- **Headline** (Teko 700 italic, 2.25-2.8rem, 0.9-0.95): dialog titles (2.5rem), empty-state headings (2.8rem), career-card names (2.25rem, 2rem on tablets, 1.8rem on small phones), stat values and podium scores (2.8-3rem).
+- **Title** (Teko 700 italic, 1.9rem, 1): panel titles and aim step labels; 1.4-1.6rem for sub-sections and table names.
+- **Control** (Teko 500 italic, 1.3rem, .06em): buttons, segments, badges; 700 for primary plates, tabs (1.55rem), nav links (1.4rem) and chips.
+- **Label** (Rajdhani 700, .8-.86rem, .14em, uppercase): field labels, table headers, drill category headers, stat labels (in orange).
+- **UI** (Rajdhani 600, ~.98rem, tabular numerals): status line, table cells, history, legends.
+- **Body** (system, 16px, 1.5): prose; help text at .9rem/1.55, capped at 68ch. Every input is 16px to stop iOS zoom.
+- **Subtitle** (Rajdhani 600, 1.02rem, .16em, uppercase, Ink 2): one line under the screen title, indented to clear the slash.
 
 ### Named Rules
-**The Cell Baseline Rule.** Teko sits high in its box, so every Teko element carries 1-4px of extra top padding (for example `padding: 7px 16px 3px`). Keep that asymmetry, or the caps will look dropped.
+**The Lean Rule.** Teko is always italic and uppercase. An upright Teko heading is off-world.
 
-**The Two Voices Rule.** Teko caps are for names, numbers and labels in cells. Sentences are always in the system sans. Rajdhani files remain in `fonts/` but are not loaded, and the ojee.net "BigNoodleTitling" file is a fake and must never be referenced.
+**The Baseline Nudge Rule.** Teko sits high in its box; Teko text on plates carries extra top padding (about 3-4px more than bottom) and inline icons beside it shift up (`margin-top:-4px`). Keep this when adding plates.
 
 ## Layout
 
-Single column, max-width 1440px, with 28px side gutters (14px under 768px) plus safe-area insets. The site bar is a sticky full-bleed strip holding the mark, the RANKS/AIM tray, the board clock (hidden on phones) and the back link. Below it the title block is left-aligned (44px top padding, 28px on phones), followed by the control strip with the BattleTag input first.
+One centred column, max 1440px, 28px gutters (14px at 768px and below), with safe-area insets added on every edge. A sticky blurred menu bar spans the full width (mark, RANKS/AIM nav plates, back link to ojee.net on the right). Below it the screen title block sits left-aligned with actions flush right, wrapping on narrow screens.
 
-At 900px and wider the player list is a literal departures board. Column heads are printed once, and each player is one row: a 400px name plate on the left, then a four-column role bed on the right, separated by a hairline. Rows sit 6px apart. Under 900px each player becomes a stacked plate with its role flaps in a 4-column grid beneath it. Under 768px the control strip becomes a 2-column grid.
+Career cards fill a `repeat(auto-fill, minmax(400px, 1fr))` grid at 16px gaps, one column under 768px. Inside a card, four role tiles share a row at 2px seams (1px on small phones). Aim drill groups flow as a flex row of category columns (18px / 26px gaps) holding fixed 158px tiles at 6px gaps; on phones each group takes full width and tiles go two-up. The hero gallery is `minmax(108px, 1fr)` (96px on mobile).
 
-The party tray is fixed to the bottom. On phones its first row holds all four verdicts in a 4-column grid, and the second row holds the members as faces only beside Clear. `js/app.js` measures the open tray with a ResizeObserver and publishes `--tray-h`; the page keeps that height free at its foot (`.container` bottom padding), under focused elements (`scroll-padding-bottom`) and under the toasts, so the tray can never permanently cover a card. The aim distribution chart scales to its container width up to a max-height of 340px. Wide tables scroll horizontally inside their wrap, and the aim tab list shows a fade mask on phones as a scroll hint.
+The party tray is fixed to the bottom; app.js measures it into `--tray-h`, which feeds the container's bottom padding, `scroll-padding-bottom` and the toast stack offset, so the tray never permanently covers content. Breakpoints: 768px (tablet/phone layout), 600px (phone first viewport: compact 40px controls, four-up verdict strip, stacked recent entries), 420px (small-phone type trims).
 
-Rhythm: 3px seams inside trays, 6px between cells, 8-12px between controls, 14-18px panel padding, 16px between sections.
+Rhythm: 2px seams between tiles, 6px between chips, 8px between controls, 16px between panels and cards, 20px panel padding (14px on phones).
 
 ## Elevation & Depth
 
-Depth here is physical, not ambient. Housing tones step up from well to housing, housing-2 and housing-3. Flap cells sit proud of the housing with a tight under-shadow. Nothing glows, and wide soft shadows were removed (a detector advisory on hairline border plus wide shadow).
+Depth comes from translucency and tone, not cast shadows. Glass panels blur what is behind them (10px; 14px for the menu bar and tray, 6px for the modal scrim) and catch a white sheen on their top edge. Raised states lighten the glass (`panel-hi`); inset content darkens it (`tile`, `well`). Selection and membership are drawn as inset rings, because the cut-corner clip eats outer borders and shadows. The only real shadows are on imagery: rank emblems (`drop-shadow(0 4px 6px rgba(0,0,0,.5))`) and the name over a bright namecard (`text-shadow`). `prefers-reduced-transparency` drops every blur and swaps glass for the solid panel.
 
 ### Shadow Vocabulary
-- **Cell** (`0 1px 0 rgba(0,0,0,.55), 0 2px 5px -2px rgba(0,0,0,.6)`): every flap cell: title letters, clock digits, role tiles, verdicts, stats, the active segment and the score field.
-- **Panel** (`0 1px 0 rgba(0,0,0,.5), 0 6px 12px -8px rgba(0,0,0,.7)`): panels, player plates and podium spots.
-- **Float** (`0 14px 28px -14px rgba(0,0,0,.9), 0 4px 10px -6px rgba(0,0,0,.7)`): toasts only.
-- **Selection ring** (`0 0 0 1px var(--yellow)`): drawn alongside a yellow border on the anchor plate and on active drill, hero and person chips.
+- **Selection ring** (`box-shadow: inset 0 0 0 2px var(--orange)`): anchor card, selected drill/hero/character tile, podium first place.
+- **Party ring** (`box-shadow: inset 0 0 0 2px rgba(255,255,255,.55)`): group member card; anchor plus member stacks both rings.
+- **Tile hairline** (`box-shadow: inset 0 0 0 1px var(--line)`): resting tiles; `line-strong` on hover.
+- **Table row marker** (`box-shadow: inset 4px 0 0 var(--orange)`): anchor row; white at .55 for party rows.
 
 ### Named Rules
-**The Seam Not Gradient Rule.** The flap's two-tone fill uses hard stops with a 1px seam. That is the only gradient construction in the system. The other exception is the legibility scrim over a player's own namecard image on a plate.
-
-**The Stamp Rule.** States are ruled marks stamped on the row: a 1px border in the state's colour on a transparent ground (yellow fill for info). They are never shown by lowering opacity, with one exception: a stale role row dims to 0.72.
+**The Inner Ring Rule.** On a clipped shape, state is an inset ring, never a border or outer shadow. Focus rings follow it too (`outline-offset:-3px`, navy on orange plates).
 
 ## Shapes
 
-The corners are small and stepped by size. Inline flaps and stamps use 2px. Flap cells, segment buttons and tabs use 3px. Keys, inputs, chips and wells use 5px. Panels and podium spots use 10px. Row plates at 900px and wider use 8px, and modals use 12px. There are no chamfers, notches or clip-path silhouettes. A single seam line through the middle of a cell is the world's signature geometry. Small 8px squares with a 1px corner are the coded-block marker, used for the role key and panel titles.
+No border radius anywhere. The form language is two clip-paths. **Parallelogram** (10px lean, 6px for small plates) for every interactive plate: buttons, nav links, segments, tabs, chips, verdicts, badges, toasts, portraits in the hero gallery. **Cut corner** (top-right 22px, 12px small) for every container: panels, cards, dialogs, inputs, tiles, avatars. Small marks (status dots, legend keys, player colour dots, progress bars, the title slash) are skewed -14deg to share the lean.
 
 ## Components
 
-### Buttons (board keys)
-- **Shape:** gently squared (5px), 42px tall (34px small). Labels are Teko caps with 0.08em tracking.
-- **Primary:** yellow face, on-yellow ink, weight 700. The aim submit key is the same at 1.6rem.
-- **Key:** housing-3 face with a rule-2 border and ink text.
-- **Danger:** a translucent stop-lamp fill with a 50% stop border.
-- **States:** hover is only applied under `(hover:hover) and (pointer:fine)`. Press is `:active` scale (0.94-0.98, 120ms ease-out). Disabled is opacity 0.42. Focus is a 2px yellow outline with a 2px offset, which switches to ink on yellow faces and draws inward inside clipped scrollers.
+### Buttons
+Menu-button plates: flat, leaning, uppercase, quick.
+- **Shape:** parallelogram, no radius; 44px minimum height (36px small, 40px in the phone control strip).
+- **Plate:** 10% white on glass, white Teko 500 italic text.
+- **Primary:** orange plate, navy 700 text; Hot Orange on hover.
+- **Danger:** red wash with pale pink text.
+- **Hover / Press:** a white highlight (16%, 28% on primary) sweeps in from the left over 180ms, slight skew resolving to flat; press scales to .97. Hover only under `(hover:hover) and (pointer:fine)`.
+- **Disabled:** 45% opacity, except Submit, which becomes a dark plate (5% white) with Ink 3 text and a dim-orange inner outline, so it stays readable as "the button that will light up".
+- **Submit (aim):** the largest plate, 68px tall, Teko 2rem, beside a 68px score well set in 3rem Teko.
 
-### Segmented control / Tabs
-- **Segment:** a well tray with 3px padding. The pressed flap gets the flap fill, cell shadow and a 2px yellow underline.
-- **Site nav:** the same tray. The current page is a solid yellow cell.
-- **Aim tabs:** text tabs on a hairline. The active tab's 3px yellow rule scales in from the centre (200ms).
+### Chips
+- **Verdict chips:** small parallelograms on each role tile, green narrow / yellow wide / neutral unknown, dark tinted text. They pop in (220ms, 30ms stagger across tiles) when the anchor changes.
+- **Owner and account chips:** dark plate with a skewed colour dot; a `MAIN` tag in orange, `ALT` in white wash. Selected account and player chips turn white with navy text.
+
+### Cards / Containers
+- **Career card:** cut-corner glass. A namecard banner on top (118px min, image kept bright, a left-to-right navy gradient behind the text), cut-corner avatar with a white inner frame, Teko name, Rajdhani tag, orange title line; below, four role tiles. Anchor and party state as inner rings (see Elevation). Stale cards dim their tiles to 72%.
+- **Role tile:** inset tile, 150px min (138px mobile): role glyph plus word in white, a 52px emblem with tier pip, Teko rank text, verdict chip.
+- **Panel:** cut-corner glass, 20px padding, title in Teko 1.9rem with a small skewed orange mark and a hairline under it.
+- **Dialog:** solid panel, cut corner, 3px orange top bar, Teko 2.5rem title, sticky action row at the foot.
 
 ### Inputs / Fields
-- **Style:** well ground, rule-2 border, 5px corner, 42px, 16px system sans.
-- **Focus:** the border turns yellow and gains a 3px yellow-dim ring.
-- **Score field:** a flap cell holding a 2.6rem Teko 700 numeral.
+- **Style:** dark well, 1px `line-strong` border, small cut corner, white 16px system text, 44px min height. Selects draw an orange chevron.
+- **Focus:** border turns orange and the well darkens; caret is orange.
 
-### Player plate and role flaps (signature)
-- **Plate:** housing-2, a hairline border and the panel shadow. The player's namecard sits dimmed behind a scrim. It shows the avatar (5px), the name in Teko 700 caps, the tag in caption, and the owner chip (main = yellow tag, alt = bone tag).
-- **Role flap:** a flap cell holding the rank emblem over its tier, the rank text and the verdict chip. At 900px and wider, the column head names the role and the word is visually hidden in the tile.
-- **Anchor:** yellow border plus a 1px yellow ring. A party member gets the party rule. In the table view, the anchor row gets yellow-dim and a 3px inset bar.
+### Navigation
+- **Menu bar:** sticky, 82% night navy with blur, hairline under it. Mark (orange SVG plus italic "OW"), nav plates in Teko 700 italic 1.4rem; the current page is a solid orange plate with navy text. Back link in Teko 500, orange on hover.
+- **Aim tabs:** transparent parallelograms over a 2px hairline; the active tab gets 8% white and a 4px orange underline that grows from scaleX(0) over 200ms. Panes slide in from the left (240ms). On mobile the tab row scrolls and fades out on the right as a scroll cue.
 
-### Verdict chip
-- **Style:** a well ground with a 1px border in currentColor, Teko 0.98rem, and a 2px corner. Narrow uses the go lamp, wide uses the hold lamp, and unknown uses ink-3 with rule-2.
-- **Motion:** when the anchor changes, all chips flip on rotateX (260ms, strong ease-out), staggered 30ms per role column.
+### Party tray (signature)
+Fixed bottom panel, 94% navy with blur and a 2px orange top rule; it enters with `@starting-style` (slide up, 260ms). Desktop shows member chips, the four role verdicts as parallelogram plates, and Clear. On phones it is a single strip: four verdicts in a row with glyph-only role keys, an `*` marking an unranked caveat (the chip title spells it out), and Clear. Members are hidden in the phone tray; membership reads from the white inner ring on each card and is toggled from the card.
 
-### Party tray
-A fixed bottom board with a 2px yellow top rule. It enters with `@starting-style` (translateY 100% to 0, 260ms). Verdicts are flap cells with a role key and lamp text.
+### Drill tiles (aim)
+OW mode tiles: fixed 158px, inset, small cut corner. The distance is the title (Teko 2.4rem italic); the rest of the drill name is visually hidden because the category header already says it. Completion count top right (green when complete), hero thumbs, a skewed orange progress bar at the foot.
 
-### Title flaps and board clock
-`js/board.js` splits the h1 into one flap cell per letter and keeps the words in aria-label. The glyphs turn over once per load (rotateX -92deg to 0, 320ms, `cubic-bezier(.23,1,.32,1)`, staggered 80ms + 34ms per letter), and the class is removed afterwards so the animation can never replay. The clock shows HH:MM in four flap cells and ticks on the minute, never every second.
+### Toasts
+Orange parallelogram plates (red for error, white for info) stacked bottom right above the tray, full width on mobile; slide in from the right with `@starting-style`, leave faster (180ms).
 
-### Toast
-A yellow slip in Teko caps (info is a dark flap, err is a stop-lamp red). It enters from 16px below via `@starting-style` and exits faster (180ms).
-
-### Motion and reduced motion
-The easing is `--ease-out: cubic-bezier(.23,1,.32,1)`, and every state change takes 150-260ms. Under reduced motion the title flap and verdict flips are removed. Press scale, tray travel and toast travel are dropped, while opacity and colour changes still explain the state. Modals and tab panes only fade.
+### Motion
+Ease-out `cubic-bezier(.23,1,.32,1)` throughout. Title and subtitle slide in once per load (420ms, subtitle 70ms later). Reduced motion keeps only fades: no slides, sweeps, pops or press scaling.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put names, ranks, scores and times in flap cells (two-tone fill, 1px seam, 3px corner, cell shadow).
-- **Do** keep yellow for the one live or current thing per group, and put on-yellow ink on it.
-- **Do** mark states as ruled stamps (1px border in the state colour, Teko caps).
-- **Do** show role identity as an 8px coded block beside an ink word, using the ROLES hues.
-- **Do** gate every hover behind `(hover:hover) and (pointer:fine)` and give every pressable an `:active` scale.
-- **Do** keep all four party verdicts visible on phones. Members collapse to faces before verdicts are allowed to shrink.
-- **Do** keep inputs at 16px or larger, and pad Teko top-heavy to centre its caps in the cell.
+- **Do** put every interactive plate on the parallelogram clip and every container on the cut corner; use zero radius.
+- **Do** open each screen with the Teko display title behind the 12px orange slash (skewX -14deg) and one tracked uppercase Rajdhani subtitle under it.
+- **Do** reserve orange for active, selected and primary; mark selection on clipped shapes with a 2px inset orange ring.
+- **Do** show rank emblems big (52px on cards) with the namecard art bright, as the career profile does.
+- **Do** keep hover behind `(hover:hover) and (pointer:fine)` and give reduced motion fades only.
+- **Do** keep chart series on the muted category pastels, off the lamp and orange hues.
 
 ### Don't:
-- **Don't** use green, amber or red for anything except status (narrow / wide / error, gains / losses).
-- **Don't** add bevels, glows, lattices, chamfered corners or decorative gradients. The old amber/navy HUD is retired.
-- **Don't** nest panel boxes inside panel boxes. Let cells and seams be the structure.
-- **Don't** add wide soft shadows around hairline-bordered surfaces.
-- **Don't** use unicode glyphs as icons. Icons are inlined Material Symbols SVGs from `js/icons.js`, filled with currentColor.
-- **Don't** set prose in Teko, load Rajdhani, or reference BigNoodleTitling.
-- **Don't** run a seconds counter or any looping motion that carries no information.
+- **Don't** colour a verdict orange, or use green, yellow or red as decoration.
+- **Don't** round corners or set Teko upright or in lowercase.
+- **Don't** draw state as an outer border or shadow on a clipped shape; the clip hides it.
+- **Don't** use Blizzard logos or ripped art beyond the emblems, portraits and namecards the API serves.
+- **Don't** ship BigNoodleTitling from ojee.net; the file is a saved 404 page.
+- **Don't** let a fixed layer hide content: anything pinned to the bottom must publish its height the way the tray does with `--tray-h`.

@@ -56,6 +56,13 @@ to the game, often on a second monitor or a phone.
 
 ## Brand Commitments
 
+- **Confirmed by the owner (2026-12-07, after reviewing a departures-board
+  redesign):** "ow needs to keep ow menus and ui similar to actual game or fan
+  made site." The look must follow Overwatch 2's own menus (career profile,
+  competitive rank screen, hero gallery, play menu) or a polished fan site in
+  that style. This is a standing preference, not a one-off.
+- No Blizzard logos or ripped art beyond what the repo already carries (rank
+  emblems, hero portraits and namecards come from Blizzard's CDN via the API).
 - Part of the ojee.net family of sites: the "← ojee.net" link back, the
   crosshair favicon, the shared link-preview card layout (`res/make-og.py`).
 - Overwatch 2 subject matter; official rank emblems and hero portraits are

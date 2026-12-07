@@ -79,7 +79,7 @@ progress. Blizzard adjusts these between seasons — the thresholds live in one 
 index.html      root stub: one hop to /rank/
 rank/index.html rank tracker markup and copy
 aim/index.html  aim tracker markup and copy
-css/styles.css  shared system: the departures board (tokens, flaps, stamps, both pages)
+css/styles.css  shared system: OW2-menu tokens, panels, tabs, both pages
 css/aim.css     aim-tracker components (roster, drills, charts, modal)
 js/ranks.js     ladder math + grouping rules   (pure, unit-testable)
 js/api.js       OverFast client, id resolution, concurrency pool
@@ -90,7 +90,6 @@ js/aim-data.js  heroes, drills, helpers
 js/aim-api.js   backend client (server.ojee.net)
 js/aim-charts.js five charts, drawn as SVG — no chart library
 js/icons.js     Material Symbols paths, inlined
-js/board.js     board furniture: split-flap page title, board clock
 test/           unit tests for the ladder + grouping rules
 ```
 

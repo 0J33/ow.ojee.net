@@ -309,7 +309,7 @@ function renderEntry() {
             return `
               <div class="drillCard ${drill === key ? 'drillCardActive' : ''}" data-drill="${key}" role="button" tabindex="0">
                 <div class="drillCardTop">
-                  <div class="drillCardName">${esc(d.name)}</div>
+                  <div class="drillCardName"><span class="drillDist">${esc(d.name.split(' / ')[0])}</span><span class="drillRest"> / ${esc(d.name.split(' / ').slice(1).join(' / '))}</span></div>
                   <span class="drillCompletion ${complete ? 'drillComplete' : ''}">${c.done}/${c.total}</span>
                 </div>
                 <div class="drillCardHeroes">${d.heroes.map((h) => heroImg(h, 24, 'drillHeroThumb')).join('')}</div>
@@ -375,16 +375,16 @@ function renderEntry() {
     <div class="panel">
       <h2 class="panelTitle">Recent Entries</h2>
       <div class="tableWrap" tabindex="0" role="group" aria-label="Table, scrolls sideways">
-        <table class="table">
+        <table class="table recentTable">
           <thead><tr><th>Date</th><th>Account</th><th>Drill</th><th>Hero</th><th>Score</th></tr></thead>
           <tbody>
             ${recentScores.map((s) => `
               <tr>
-                <td>${formatDateTime(s.date)}</td>
-                <td>${s.accountId ? esc(displayAccountId(s.accountId)) : '<span style="color:var(--ow-text-mute)">&mdash;</span>'}</td>
-                <td>${esc(DRILLS[s.drill]?.name || s.drill)}</td>
-                <td><span class="cellFlex">${heroImg(s.hero, 22, '', '')}${esc(HEROES[s.hero]?.name || s.hero)}</span></td>
-                <td style="font-family:var(--ow-font-title);font-size:1.15rem">${s.score}</td>
+                <td class="rDate">${formatDateTime(s.date)}</td>
+                <td class="rAcct${s.accountId ? '' : ' isEmpty'}">${s.accountId ? esc(displayAccountId(s.accountId)) : '<span style="color:var(--ow-text-mute)">&mdash;</span>'}</td>
+                <td class="rDrill">${esc(DRILLS[s.drill]?.name || s.drill)}</td>
+                <td class="rHero"><span class="cellFlex">${heroImg(s.hero, 22, '', '')}${esc(HEROES[s.hero]?.name || s.hero)}</span></td>
+                <td class="rScore" style="font-family:var(--ow-font-title);font-size:1.15rem">${s.score}</td>
               </tr>`).join('')}
           </tbody>
         </table>
@@ -397,7 +397,7 @@ function renderEntry() {
         <div class="stepLabel">1. Select Drill
           <span class="completionBadge">${comp._overall.done} / ${comp._overall.total}</span>
         </div>
-        ${drillHTML}
+        <div class="drillCategories">${drillHTML}</div>
       </div>
       ${heroHTML}
       ${scoreHTML}
