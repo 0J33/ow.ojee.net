@@ -10,8 +10,8 @@ import {
 } from './aim-data.js';
 
 const AXIS = 'var(--ow-text-dim)';
-const GRID = 'rgba(249,158,26,.12)';
-const FONT = 'Rajdhani, sans-serif';
+const GRID = 'rgba(243,239,228,.09)';
+const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 
 const tip = (text) => `<title>${esc(text)}</title>`;
 
@@ -208,7 +208,7 @@ export function compareRadarChart(comparisonRows, selectedIds, players) {
 
   return `
   <div class="chartWrap">
-    <svg class="chart" viewBox="0 0 ${size} ${size}" width="100%" style="max-width:${size}px;height:auto"
+    <svg class="chart" viewBox="-80 0 ${size + 160} ${size}" width="100%" style="max-width:${size + 160}px;height:auto;margin:0 auto"
          role="img" aria-label="Skill profile across drills">
       ${rings.map((f) => `
         <polygon points="${drills.map((_, i) => pt(i, R * f)).join(' ')}"
@@ -256,8 +256,8 @@ export function leaderboardDistribution(rankings, players) {
   });
 
   const pad = { t: 18, r: 14, b: 42, l: 44 };
-  const slot = 76;
-  const w = Math.max(data.length * slot + pad.l + pad.r, 360);
+  const slot = data.length < 6 ? 88 : 76; // a small roster spreads out instead of huddling
+  const w = Math.max(data.length * slot + pad.l + pad.r, 300);
   const h = 230;
   const iw = w - pad.l - pad.r;
   const ih = h - pad.t - pad.b;
@@ -272,7 +272,7 @@ export function leaderboardDistribution(rankings, players) {
   <div class="chartWrap">
     <div class="chartScroll" tabindex="0" role="group" aria-label="Chart, scrolls sideways">
       <div style="min-width:${w}px">
-        <svg class="chart" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" role="img"
+        <svg class="chart" viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;max-height:340px;margin:0 auto" role="img"
              aria-label="Best and average score per player">
           ${ticks.map((t) => `
             <line x1="${pad.l}" x2="${w - pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="${GRID}" />
@@ -292,8 +292,8 @@ export function leaderboardDistribution(rankings, players) {
       </div>
     </div>
     <div class="chartLegend">
-      <span class="legendItem"><i style="background:#94A3B8"></i>Best</span>
-      <span class="legendItem"><i style="background:#94A3B8;opacity:.38"></i>Average</span>
+      <span class="legendItem"><i style="background:var(--ink)"></i>Best &mdash; solid bar, in each player's colour</span>
+      <span class="legendItem"><i style="background:var(--ink);opacity:.38"></i>Average &mdash; faded bar</span>
     </div>
   </div>`;
 }

@@ -193,7 +193,7 @@ const relLum = (r, g, b) => {
 
 /** A readable text color for a player color on dark backgrounds. */
 export const getReadableColor = (hex) => {
-  if (!hex || !/^#[0-9A-Fa-f]{6}$/.test(hex)) return '#E6ECF5';
+  if (!hex || !/^#[0-9A-Fa-f]{6}$/.test(hex)) return '#F3EFE4';
   let r = parseInt(hex.slice(1, 3), 16);
   let g = parseInt(hex.slice(3, 5), 16);
   let b = parseInt(hex.slice(5, 7), 16);

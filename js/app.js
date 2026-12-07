@@ -77,9 +77,8 @@ function toast(message, kind = 'ok', ms = 3200) {
   node.textContent = message;
   el.toasts.appendChild(node);
   setTimeout(() => {
-    node.style.transition = 'opacity .3s';
-    node.style.opacity = '0';
-    setTimeout(() => node.remove(), 320);
+    node.classList.add('toastOut'); // leaves the way it came, faster than it arrived
+    setTimeout(() => node.remove(), 220);
   }, ms);
 }
 
@@ -343,7 +342,7 @@ async function openCandidatePicker(name, { results = null, typedTag = null } = {
             const rank = comp[role.key];
             return rank ? `<span class="miniRank">
               <img src="${esc(rank.rank_icon)}" alt="" />
-              <b style="color:${role.color}">${role.short}</b> ${esc(rankLabel(rank))}</span>` : '';
+              <b class="roleKey" style="--role:${role.color}">${role.short}</b> ${esc(rankLabel(rank))}</span>` : '';
           }).join('') || '<span class="miniRank">No ranks this season</span>')
         : '<span class="miniRank">No competitive data</span>';
     } catch {
@@ -404,7 +403,7 @@ function roleTileHTML(role, rank, cmpRank, isAnchorCard) {
 
   return `
     <div class="roleTile ${rank ? '' : 'empty'}">
-      <span class="roleTileLabel" style="color:${role.color}">${role.short}</span>
+      <span class="roleTileLabel roleKey" style="--role:${role.color}">${role.short}</span>
       ${rank ? `
         <span class="rankIcons">
           <img class="rankIcon" src="${esc(rank.rank_icon)}" alt="" loading="lazy" />
@@ -518,7 +517,7 @@ function tableHTML(accounts) {
   <div class="panel tableWrap" tabindex="0" role="group" aria-label="Table, scrolls sideways">
     <table class="rankTable">
       <thead><tr>
-        <th>Player</th>${ROLES.map((r) => `<th style="color:${r.color}">${r.short}</th>`).join('')}
+        <th>Player</th>${ROLES.map((r) => `<th><span class="roleKey" style="--role:${r.color}">${r.short}</span></th>`).join('')}
         <th>Season</th><th>Updated</th>
       </tr></thead>
       <tbody>
@@ -605,7 +604,7 @@ function renderGroupTray() {
     const warn = v.overCap ? ` ${icon('warn', 14)} max 2 at GM+` : '';
     const missing = decided && v.unrankedCount ? ` (${v.unrankedCount} unranked)` : '';
     return `<span class="verdict ${status}" title="${esc(v.reason)}${v.overCap ? ' — Grandmaster and above are capped at 2-player groups' : ''}">
-      <b style="color:${role.color}">${role.short}</b> ${label}${missing}${warn}</span>`;
+      <b class="roleKey" style="--role:${role.color}">${role.short}</b> ${label}${missing}${warn}</span>`;
   }).join('');
 }
 
@@ -664,7 +663,10 @@ function renderBody() {
 
   el.content.innerHTML = view === 'table'
     ? tableHTML(accounts)
-    : `<div class="grid">${accounts.map(cardHTML).join('')}</div>`;
+    : `<div class="grid">
+        <div class="boardHead" aria-hidden="true"><span>Player</span><span class="boardHeadRoles">${
+          ROLES.map((r) => `<span class="roleKey" style="--role:${r.color}">${r.short}</span>`).join('')}</span></div>
+        ${accounts.map(cardHTML).join('')}</div>`;
 
   renderGroupTray();
 }
@@ -716,9 +718,9 @@ function openDetail(id) {
       ${history.length ? history.slice(0, 14).map((h) => {
         const up = skillDivision(h.to) > skillDivision(h.from);
         return `<div class="historyItem">
-          <b style="color:${ROLES.find((r) => r.key === h.role)?.color}">${h.role.toUpperCase()}</b>
+          <b class="roleKey" style="--role:${ROLES.find((r) => r.key === h.role)?.color}">${h.role.toUpperCase()}</b>
           <span>${esc(rankLabel(h.from))}</span>
-          <span class="${up ? 'up' : 'down'}">${up ? '&#9650;' : '&#9660;'}</span>
+          <span class="${up ? 'up' : 'down'}" aria-label="${up ? 'up' : 'down'}">${icon(up ? 'up' : 'down', 18)}</span>
           <span>${esc(rankLabel(h.to))}</span>
           <span class="cardTag" style="margin-left:auto">${fmtAgo(h.t)}</span>
         </div>`;
@@ -898,8 +900,20 @@ el.content.addEventListener('click', (e) => {
     const current = store.getSettings().anchor;
     store.setSetting('anchor', current === id ? null : id);
     render();
+    flipVerdicts();
   }
 });
+
+/* The verdicts turn over like flaps when the anchor changes — the one moment
+   every chip on the board has new meaning. Class on, one beat, class off. */
+let flipTimer = null;
+function flipVerdicts() {
+  clearTimeout(flipTimer);
+  el.content.classList.remove('flipping');
+  void el.content.offsetWidth; // restart if the anchor changes again mid-flip
+  el.content.classList.add('flipping');
+  flipTimer = setTimeout(() => el.content.classList.remove('flipping'), 420);
+}
 
 el.groupTray.addEventListener('click', (e) => {
   const drop = e.target.closest('[data-drop]');

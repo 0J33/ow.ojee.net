@@ -90,9 +90,8 @@ function toast(message, kind = 'ok', ms = 2800) {
   node.textContent = message;
   el.toasts.appendChild(node);
   setTimeout(() => {
-    node.style.transition = 'opacity .3s';
-    node.style.opacity = '0';
-    setTimeout(() => node.remove(), 320);
+    node.classList.add('toastOut'); // leaves the way it came, faster than it arrived
+    setTimeout(() => node.remove(), 220);
   }, ms);
 }
 
@@ -580,8 +579,8 @@ function renderLeaderboard() {
         <table class="table">
           <thead><tr>
             <th style="width:56px">Rank</th><th>Player</th>
-            <th class="sortableHeader" data-sort="best">Best ${sort === 'best' ? '&#9660;' : ''}</th>
-            <th class="sortableHeader" data-sort="avg">Average ${sort === 'avg' ? '&#9660;' : ''}</th>
+            <th class="sortableHeader" data-sort="best">Best ${sort === 'best' ? icon('down', 16) : ''}</th>
+            <th class="sortableHeader" data-sort="avg">Average ${sort === 'avg' ? icon('down', 16) : ''}</th>
             <th>Entries</th>
           </tr></thead>
           <tbody>

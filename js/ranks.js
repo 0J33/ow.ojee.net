@@ -11,10 +11,10 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 export const ROLES = [
-  { key: 'tank',    label: 'Tank',    short: 'TANK', color: '#5B9BD5' },
-  { key: 'damage',  label: 'Damage',  short: 'DPS',  color: '#E05D44' },
-  { key: 'support', label: 'Support', short: 'SUP',  color: '#58D68D' },
-  { key: 'open',    label: 'Open Q',  short: 'OPEN', color: '#F99E1A' },
+  { key: 'tank',    label: 'Tank',    short: 'TANK', color: '#6FA8FF' },
+  { key: 'damage',  label: 'Damage',  short: 'DPS',  color: '#F07FC8' },
+  { key: 'support', label: 'Support', short: 'SUP',  color: '#C3AEFF' },
+  { key: 'open',    label: 'Open Q',  short: 'OPEN', color: '#E9E3D3' },
 ];
 
 /* Ordered low -> high. `ultimate` is what the API returns for Champion. */
