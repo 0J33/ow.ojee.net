@@ -119,7 +119,7 @@ function ownerChipHTML(account) {
   if (!owner) return '';
   const kind = account.kind === 'main' ? 'main' : 'alt';
   return `<span class="ownerChip" title="${kind === 'main' ? 'Main account' : 'Alt account'} of ${esc(owner.name)}">
-    <i style="background:${esc(owner.color || '#F99E1A')}"></i>${esc(owner.name)}
+    <i style="background:${esc(owner.color || '#E9E3D3')}"></i>${esc(owner.name)}
     <span class="kind ${kind}">${kind === 'main' ? 'MAIN' : 'ALT'}</span></span>`;
 }
 
@@ -576,6 +576,15 @@ function statusHTML() {
     bits.push('<span style="opacity:.75">Click a player to compare everyone against them</span>');
   }
   return bits.filter(Boolean).join('');
+}
+
+/* The page always keeps the tray's own height free at its foot, so the tray
+   can never sit permanently over a card: whatever it covers scrolls clear. */
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    const h = el.groupTray.hidden ? 0 : el.groupTray.offsetHeight;
+    document.documentElement.style.setProperty('--tray-h', `${h}px`);
+  }).observe(el.groupTray);
 }
 
 function renderGroupTray() {

@@ -242,7 +242,7 @@
 
 .cellFlex { display:inline-flex; align-items:center; gap:8px; }
 .cellFlex img { border-radius:var(--r-cell); }
-.scoreGreen { color:var(--go); font-family:var(--font-flap); font-weight:700; font-size:1.45rem; line-height:1; }
+.scoreGreen { color:var(--ink); font-family:var(--font-flap); font-weight:700; font-size:1.45rem; line-height:1; }
 
 /* ─── Podium + medals ────────────────────────────────────────────────────── */
 .podium { display:flex; gap:10px; align-items:flex-end; justify-content:center; margin-bottom:18px; flex-wrap:wrap; }

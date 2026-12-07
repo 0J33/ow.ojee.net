@@ -125,14 +125,16 @@ export const DRILL_CATEGORIES = [
   { key: 'arc_bots', label: 'Arc / Training Bots' },
 ];
 
+/* Categorical hues for the aim charts. Never the lamp colours (green, amber,
+   red mean status on this board) and never the Solari yellow (the accent). */
 export const CATEGORY_COLORS = {
-  horizontal_bots: '#F99E1A',
-  player_strafe: '#3B82F6',
-  vertical_bots: '#22C55E',
-  horizontal_bullseye: '#EF4444',
-  vertical_bullseye: '#A855F7',
-  stationary_bullseye: '#EC4899',
-  arc_bots: '#14B8A6',
+  horizontal_bots: '#6FA8FF',
+  player_strafe: '#F07FC8',
+  vertical_bots: '#C3AEFF',
+  horizontal_bullseye: '#E9E3D3',
+  vertical_bullseye: '#6FD3E6',
+  stationary_bullseye: '#AEB8C9',
+  arc_bots: '#C9A98A',
 };
 
 export const DRILLS = {
@@ -222,11 +224,12 @@ export const getColorShadow = (hex) => {
 };
 
 export const getScoreColor = (score, min, max) => {
-  if (min === max) return '#F99E1A';
+  // Score tiers are a status reading, so they take the board's lamps.
+  if (min === max) return '#F3EFE4';
   const ratio = (score - min) / (max - min);
-  if (ratio >= 0.66) return '#22C55E';
-  if (ratio >= 0.33) return '#EAB308';
-  return '#EF4444';
+  if (ratio >= 0.66) return '#5FD68E';
+  if (ratio >= 0.33) return '#FFA43A';
+  return '#FF6B5E';
 };
 
 export const formatDate = (dateStr) =>

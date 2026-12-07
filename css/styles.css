@@ -795,7 +795,6 @@ table.rankTable { width:100%; border-collapse:collapse; min-width:760px; }
     grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:5px;
   }
   .verdict { font-size:.98rem; line-height:1.1; padding:6px 8px 4px; gap:6px; flex-wrap:wrap; }
-  body:has(.groupTray:not([hidden])) .container { padding-bottom:200px; }
 }
 
 
@@ -867,12 +866,15 @@ table.rankTable { width:100%; border-collapse:collapse; min-width:760px; }
   .groupChip img { width:24px; height:24px; }
   .groupChip .iconBtn { min-width:26px; min-height:26px; }
   #groupClear { grid-area:clear; min-height:30px; }
-  body:has(.groupTray:not([hidden])) .container { padding-bottom:150px; }
 }
 
-/* Toasts ride above the party tray instead of under it. */
-body:has(.groupTray:not([hidden])) .toastWrap { bottom:calc(96px + var(--safe-b)); }
+/* The party tray's measured height (--tray-h, set by app.js) is kept free at
+   the foot of the page, under focused elements, and under the toasts — so the
+   tray can never permanently hide anything. */
+html { scroll-padding-bottom:calc(var(--tray-h, 0px) + 16px); }
+.container { padding-bottom:calc(64px + var(--tray-h, 0px)); }
+.toastWrap { bottom:calc(22px + max(var(--tray-h, 0px), var(--safe-b))); }
 @media (max-width:768px) {
-  body:has(.groupTray:not([hidden])) .toastWrap { bottom:calc(128px + var(--safe-b)); }
+  .toastWrap { bottom:calc(14px + max(var(--tray-h, 0px), var(--safe-b))); }
   .toastWrap { left:calc(14px + var(--safe-l)); right:calc(14px + var(--safe-r)); align-items:stretch; }
 }

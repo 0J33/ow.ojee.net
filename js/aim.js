@@ -564,9 +564,9 @@ function renderLeaderboard() {
           <div class="podiumSpot ${spotClass}">
             ${medal(i + 1)}
             ${p?.favoriteHero ? `<img src="${HEROES[p.favoriteHero]?.portrait}" alt="" class="podiumPortrait"
-                 style="border:3px solid ${esc(p?.color || '#F99E1A')}" loading="lazy" />` : ''}
+                 style="border:3px solid ${esc(p?.color || '#E9E3D3')}" loading="lazy" />` : ''}
             <div class="podiumName" style="color:${getReadableColor(p?.color)};text-shadow:${getColorShadow(p?.color)}">${esc(p?.name || 'Unknown')}</div>
-            <div class="podiumScore" style="color:${['#22C55E', '#EAB308', '#EF4444'][i]}">${r.score}</div>
+            <div class="podiumScore" style="color:${i === 0 ? 'var(--yellow)' : 'var(--ink)'}">${r.score}</div>
           </div>`;
       }).join('')}
     </div>` : '';

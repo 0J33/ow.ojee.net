@@ -90,13 +90,13 @@ export function scoreClusterChart(playerScores) {
           ${ticks.map((t) => `
             <line x1="${pad.l}" x2="${w - pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="${GRID}" />
             <text class="axis" x="${pad.l - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`).join('')}
-          <line x1="${pad.l}" x2="${w - pad.r}" y1="${pad.t + ih}" y2="${pad.t + ih}" stroke="rgba(148,163,184,.35)" />
+          <line x1="${pad.l}" x2="${w - pad.r}" y1="${pad.t + ih}" y2="${pad.t + ih}" stroke="rgba(243,239,228,.22)" />
           ${categories.map((c, i) => `
             <text class="axis tick" x="${x(i)}" y="${pad.t + ih + 16}" text-anchor="end"
                   transform="rotate(-45 ${x(i)} ${pad.t + ih + 16})">${esc(c.heroName)}</text>`).join('')}
           ${points.map((p) => `
             <circle cx="${x(p.i)}" cy="${y(p.score)}" r="6.5"
-                    fill="${CATEGORY_COLORS[p.cat] || '#F99E1A'}" fill-opacity=".88"
+                    fill="${CATEGORY_COLORS[p.cat] || '#E9E3D3'}" fill-opacity=".88"
                     stroke="rgba(0,0,0,.55)" stroke-width="1.2">
               ${tip(`${p.drill} · ${p.hero}: ${p.score}`)}
             </circle>`).join('')}
@@ -146,7 +146,7 @@ function breakdownChart(rows, { color, title }) {
               <text class="val dim" x="${pad.l + bw(r.avg) + 7}" y="${bY + 26}">${r.avg}</text>
             `;
           }).join('')}
-          <line x1="${pad.l}" x2="${pad.l}" y1="${pad.t}" y2="${h - pad.b + 4}" stroke="rgba(148,163,184,.3)" />
+          <line x1="${pad.l}" x2="${pad.l}" y1="${pad.t}" y2="${h - pad.b + 4}" stroke="rgba(243,239,228,.2)" />
         </svg>
       </div>
     </div>
@@ -158,10 +158,10 @@ function breakdownChart(rows, { color, title }) {
 }
 
 export const drillBreakdownChart = (rows) =>
-  breakdownChart(rows, { color: '#F99E1A', title: 'Best and average score per drill' });
+  breakdownChart(rows, { color: '#6FA8FF', title: 'Best and average score per drill' });
 
 export const heroBreakdownChart = (rows) =>
-  breakdownChart(rows, { color: '#22C55E', title: 'Best and average score per hero' });
+  breakdownChart(rows, { color: '#C3AEFF', title: 'Best and average score per hero' });
 
 /* ═══════════════════════════════════════════════════════════════════════════
    RADAR — skill profile, one polygon per player, axes = drills
@@ -196,7 +196,7 @@ export function compareRadarChart(comparisonRows, selectedIds, players) {
 
   const series = selectedIds.map((id) => {
     const player = players.find((p) => p.id === id);
-    const color = getReadableColor(player?.color || '#F99E1A');
+    const color = getReadableColor(player?.color || '#E9E3D3');
     const points = drills.map((d, i) => {
       const norm = ((drillBests[d]?.[id] || 0) / drillMax[d]) * 100;
       return pt(i, (norm / 100) * R);
@@ -251,7 +251,7 @@ export function leaderboardDistribution(rankings, players) {
       name: player?.name || 'Unknown',
       score: r.score,
       avg: r.avg,
-      color: getReadableColor(player?.color || '#F99E1A'),
+      color: getReadableColor(player?.color || '#E9E3D3'),
     };
   });
 
@@ -277,7 +277,7 @@ export function leaderboardDistribution(rankings, players) {
           ${ticks.map((t) => `
             <line x1="${pad.l}" x2="${w - pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="${GRID}" />
             <text class="axis" x="${pad.l - 8}" y="${y(t) + 4}" text-anchor="end">${t}</text>`).join('')}
-          <line x1="${pad.l}" x2="${w - pad.r}" y1="${pad.t + ih}" y2="${pad.t + ih}" stroke="rgba(148,163,184,.35)" />
+          <line x1="${pad.l}" x2="${w - pad.r}" y1="${pad.t + ih}" y2="${pad.t + ih}" stroke="rgba(243,239,228,.22)" />
           ${data.map((d, i) => {
             const c = pad.l + slotW * i + slotW / 2;
             return `

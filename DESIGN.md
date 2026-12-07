@@ -192,7 +192,7 @@ The palette is a near-neutral warm charcoal with warm-white ink, one saturated y
 - **Party Rule** (party-rule): a member of the built party is shown with a white rule, not a hue.
 
 ### Named Rules
-**The Lamp Rule.** Green, amber and red mean status and nothing else. They never appear as decoration, as a role colour, or as a category tint.
+**The Lamp Rule.** Green, amber and red mean status and nothing else. They never appear as decoration, as a role colour, or as a category tint. The aim charts follow it: drill categories use `CATEGORY_COLORS` in `js/aim-data.js` (blue #6FA8FF, pink #F07FC8, lilac #C3AEFF, cream #E9E3D3, cyan #6FD3E6, steel #AEB8C9, tan #C9A98A), the per-drill and per-hero breakdowns use blue and lilac, and the podium scores are yellow for first and ink for the rest. Score tiers (`getScoreColor`) are a status reading and are the only chart colour allowed onto the lamps.
 
 **The One Yellow Rule.** Yellow marks the single live or current thing in a group: the current tab, the anchor, the primary action, focus. If two things in a group are yellow, one of them is wrong.
 
@@ -226,7 +226,7 @@ Single column, max-width 1440px, with 28px side gutters (14px under 768px) plus 
 
 At 900px and wider the player list is a literal departures board. Column heads are printed once, and each player is one row: a 400px name plate on the left, then a four-column role bed on the right, separated by a hairline. Rows sit 6px apart. Under 900px each player becomes a stacked plate with its role flaps in a 4-column grid beneath it. Under 768px the control strip becomes a 2-column grid.
 
-The party tray is fixed to the bottom. On phones its first row holds all four verdicts in a 4-column grid, and the second row holds the members as faces only beside Clear. Toasts ride above the tray. The aim distribution chart scales to its container width up to a max-height of 340px. Wide tables scroll horizontally inside their wrap, and the aim tab list shows a fade mask on phones as a scroll hint.
+The party tray is fixed to the bottom. On phones its first row holds all four verdicts in a 4-column grid, and the second row holds the members as faces only beside Clear. `js/app.js` measures the open tray with a ResizeObserver and publishes `--tray-h`; the page keeps that height free at its foot (`.container` bottom padding), under focused elements (`scroll-padding-bottom`) and under the toasts, so the tray can never permanently cover a card. The aim distribution chart scales to its container width up to a max-height of 340px. Wide tables scroll horizontally inside their wrap, and the aim tab list shows a fade mask on phones as a scroll hint.
 
 Rhythm: 3px seams inside trays, 6px between cells, 8-12px between controls, 14-18px panel padding, 16px between sections.
 
