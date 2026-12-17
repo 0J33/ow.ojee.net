@@ -9,8 +9,8 @@ an image model.
 | `favicon.svg` | Hand-authored crosshair/plus mark in the site accent gradient (`#F9A82A → #F06414`), commit "Orange crosshair favicon". |
 | `favicon-32.png` | Rasterised from `favicon.svg` at 32px, commit "Standardize the page title and link preview". |
 | `apple-touch-icon.png` | Rasterised from `favicon.svg` — crosshair at 70% on black, matching the other ojee tiles, commit "apple-touch-icon: crosshair at 70% on black…". |
-| `og.png` | Link-preview card for the rank tracker, 1200×630, drawn by `res/make-og.py` in the layout every ojee.net site shares: `favicon.svg` rasterised at 150px, the `css/styles.css` tokens (`#05070f` ground, `#111624` grid, `#F99E1A` accent), DejaVu Sans Mono. The earlier Teko/Rajdhani card is in git history. |
-| `og-aim.png` | Same card, aim tracker words — same script. |
-| `og-ow.png` | Same card for the root (`/`), which only forwards to `/rank/` — same script. |
+| `og-rank.jpg` | Link-preview card for the rank tracker, 1200×630. Rendered by ojee.net itself (the room point cloud and its WebGL headline) with `tools/og/render.sh` in the ojee.net repo; the card's words and camera are in `tools/og/cards.json`. The older grid cards and `make-og.py` are in git history. |
+| `og-aim.jpg` | Same, aim tracker words. |
+| `og-ow.jpg` | Same, for the root (`/`), which only forwards to `/rank/`. |
 
-Regenerate the three cards with `python3 res/make-og.py` (needs Pillow and `rsvg-convert`).
+Regenerate with `ojee/tools/og/render.sh` in the ojee.net repo (needs agent-browser), then copy `ow.png`, `ow-rank.png`, `ow-aim.png` here as JPEG.
